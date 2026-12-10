@@ -175,3 +175,17 @@ enseash % echo Hello world
 Hello world
 enseash [exit:0|20ms] %
 ```
+
+
+## Contributors
+
+| Name | GitHub |
+|---|---|---|
+| TRAN | Dignon | [@Harolove](https://github.com/Harolove) |
+| RIEU | Pierric | [@GitHub](https://github.com/PierricRieu) |
+
+### Contributions
+
+[![Contributors](https://img.shields.io/github/contributors/Harolove/ENSEASH-TP?style=flat)](https://github.com/Harolove/ENSEASH-TP/graphs/contributors)
+
+See the [complete contribution history](https://github.com/Harolove/ENSEASH-TP/graphs/contributors).
