@@ -18,7 +18,7 @@
 #define READ_EOF 0
 #define SUCCESS 0
 
-/* Raw write on stdout: printf does not mix well with read/write */
+/* q1 :Raw write on stdout: printf does not mix well with read/write */
 void write_string(char* str) {
     write(STDOUT_FILENO, str, strlen(str));
 }
@@ -39,7 +39,7 @@ ssize_t read_command(char* buffer) {
     return bytes_read;
 }
 
-/* Execute a command using fork and exec */
+/* q2 : Execute a command using fork and exec */
 void execute_command(char* command) {
     pid_t pid = fork();
 
@@ -61,7 +61,7 @@ void execute_command(char* command) {
     }
 }
 
-/* Check if the command is the exit command */
+/* q3 : Check if the command is the exit command */
 bool is_exit_command(char* command) {
     return strcmp(command, EXIT_COMMAND) == SUCCESS;
 }
