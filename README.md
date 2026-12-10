@@ -16,13 +16,13 @@ ENSEASH-TP/
 │   ├── q3.c
 │   ├── q4.c
 │   ├── q5.c
-│   └── q6.c
+│   ├── q6.c
+│   ├── q7.c
+│   ├── q8.c
+│   └── q9.c
 ├── docs/
-│   ├── EnseaSH.pdf
-│   └── LICENSE
-├── Makefile
+│   └── EnseaSH.pdf
 ├── README.md
-└── LICENSE
 ```
 
 ## Implemented features
@@ -35,9 +35,48 @@ Displays the welcome message and the shell prompt using the `write()` system cal
 
 **Expected output:**
 
-```text
+```bash
 $ ./q1
 Bienvenue dans le Shell ENSEA.
 Pour quitter, tapez 'exit'.
+enseash %
+```
+
+### Question 2 — REPL: Read-Eval-Print Loop
+
+
+[`q2.c`](src/q2.c)
+
+Introduces the main shell loop, allowing the user to enter and execute commands repeatedly.
+
+The implementation is divided into three steps:
+
+1. **Read (read_command):**
+
+    - Reads user input using read().
+
+    - Adds the null terminator ('\0').
+
+    - Removes the trailing newline character.
+
+2. **Execute (execute_command):**
+
+    - fork() creates a child process.
+
+    - The child executes the requested program using execlp().
+
+    -If execution fails, the child displays an error and terminates.
+
+    - The parent waits for the child using waitpid().
+
+3.  **Repeat:**
+
+    - Returns to the prompt after command execution.
+
+**Example:**
+
+```bash
+enseash % date
+jeu. 10 déc. 2026 08:51:59 CET
 enseash %
 ```
