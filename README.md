@@ -97,3 +97,29 @@ enseash % exit
 Bye bye...
 $
 ```
+
+### Question 4 — Exit code and signal reporting
+
+[`q4.c`](src/q4.c)
+
+
+Displays the termination status of the previous command directly in the prompt.
+
+The implementation uses waitpid() to retrieve the child process status.
+
+Two cases are handled:
+- Normal termination:
+  - WIFEXITED(status) checks whether the process exited normally.
+  - WEXITSTATUS(status) retrieves its exit code.
+- Signal termination:
+  - WIFSIGNALED(status) checks whether the process was terminated by a signal.
+  - WTERMSIG(status) retrieves the signal number.
+The display_prompt function formats the prompt using snprintf(), before displaying it with write().
+
+**Example:**
+
+```bash
+enseash % true
+enseash [exit:0] % false
+enseash [exit:1] % 
+```
