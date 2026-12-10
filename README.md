@@ -147,3 +147,31 @@ enseash % date
 Tue Dec  8 11:07:05 CET 2026
 enseash [exit:0|29ms] %
 ```
+
+### Question 6 — Complex commands and arguments
+
+[`q6.c`](src/q6.c)
+
+Adds support for commands containing multiple arguments.
+
+Argument parsing (parse_arguments):
+
+Uses strtok() to split the input string using spaces as delimiters.
+
+Stores the arguments in a NULL-terminated array.
+
+Limits the number of arguments using MAX_ARGUMENTS (64).
+
+Command execution (execute_command):
+
+Replaces execlp() with execvp().
+
+Passes the complete argument array to the child process.
+
+**Example:**
+
+```bash
+enseash % echo Hello world
+Hello world
+enseash [exit:0|20ms] %
+```
