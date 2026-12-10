@@ -1,0 +1,88 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#include <stdbool.h>
+#include <sys/wait.h>
+
+#define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
+#define PROMPT "enseash % "
+#define EXIT_COMMAND "exit"
+#define GOODBYE_MESSAGE "Bye bye...\n"
+#define NEWLINE "\n"
+#define MAX_COMMAND_LENGTH 1024
+
+#define ERROR -1
+#define CHILD_PROCESS 0
+#define NO_WAIT_OPTIONS 0
+#define READ_EOF 0
+#define SUCCESS 0
+
+/* Raw write on stdout: printf does not mix well with read/write */
+void write_string(char* str) {
+    write(STDOUT_FILENO, str, strlen(str));
+}
+
+/* Read a command from stdin into the provided buffer */
+ssize_t read_command(char* buffer) {
+    ssize_t bytes_read = read(STDIN_FILENO, buffer, MAX_COMMAND_LENGTH);
+    if (bytes_read == ERROR) {
+        perror("read");
+        exit(EXIT_FAILURE);
+    }
+
+    buffer[bytes_read] = '\0'; // '\0' terminate the string
+    if (bytes_read > 0 && buffer[bytes_read - 1] == '\n') {
+        buffer[bytes_read - 1] = '\0'; // Remove the newline character
+    }
+
+    return bytes_read;
+}
+
+/* Execute a command using fork and exec */
+void execute_command(char* command) {
+    pid_t pid = fork();
+
+    if (pid == ERROR) {
+        perror("fork");
+        exit(EXIT_FAILURE);
+    }
+
+    else if (pid == CHILD_PROCESS) {
+        execlp(command, command, (char*) NULL);
+        perror("execlp"); // Only reached if exec failed
+        exit(EXIT_FAILURE);
+    } 
+
+    else {
+        // Parent process
+        // Wait for the child process to finish
+        waitpid(pid, (int*) NULL, NO_WAIT_OPTIONS);
+    }
+}
+
+/* Check if the command is the exit command */
+bool is_exit_command(char* command) {
+    return strcmp(command, EXIT_COMMAND) == SUCCESS;
+}
+
+int main() {
+    write_string(WELCOME_MESSAGE);
+
+    char buffer[MAX_COMMAND_LENGTH];
+
+    while (true) {
+        write_string(PROMPT);
+        if (read_command(buffer) == READ_EOF) {
+            write_string(NEWLINE);
+            break;
+        }
+        if (is_exit_command(buffer)) {
+            break;
+        }
+        execute_command(buffer);
+    }
+
+    write_string(GOODBYE_MESSAGE);
+    return EXIT_SUCCESS;
+}

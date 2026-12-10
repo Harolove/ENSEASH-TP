@@ -6,7 +6,7 @@
 #define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT "enseash %"
 
-/* Raw write on stdout: printf does not mix well with read/write */
+/* q1 : Raw write on stdout: printf does not mix well with read/write */
 
 void write_string(char* str)
 {
