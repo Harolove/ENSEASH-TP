@@ -65,7 +65,7 @@ The implementation is divided into three steps:
 
     - The child executes the requested program using execlp().
 
-    -If execution fails, the child displays an error and terminates.
+    - If execution fails, the child displays an error and terminates.
 
     - The parent waits for the child using waitpid().
 
@@ -79,4 +79,21 @@ The implementation is divided into three steps:
 enseash % date
 jeu. 10 déc. 2026 08:51:59 CET
 enseash %
+```
+
+### Question 3 — Exit command and Ctrl+D
+
+[`q3.c`](src/q3.c)
+
+Adds two ways to terminate the shell cleanly.
+- exit: The is_exit_command function detects the exit command using strncmp().
+- Ctrl+D: Generates an EOF condition. The read() system call returns 0, allowing the shell to terminate.
+The shell displays Bye bye... before exiting.
+
+**Example:**
+
+```bash
+enseash % exit
+Bye bye...
+$
 ```
