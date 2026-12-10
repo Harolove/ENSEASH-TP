@@ -179,9 +179,8 @@ enseash [exit:0|20ms] %
 
 ## Contributors
 
-| Name | GitHub |
-|---|---|---|
 | TRAN | Dignon | [@Harolove](https://github.com/Harolove) |
+
 | RIEU | Pierric | [@GitHub](https://github.com/PierricRieu) |
 
 ### Contributions
