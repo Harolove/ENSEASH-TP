@@ -123,3 +123,27 @@ enseash % true
 enseash [exit:0] % false
 enseash [exit:1] % 
 ```
+
+
+### Question 5 — Execution time measurement
+
+[`q5.c`](src/q5.c)
+
+
+Measures the execution time of each command and displays it in milliseconds.
+
+The implementation uses:
+
+clock_gettime()
+
+CLOCK_MONOTONIC
+
+The clock is read immediately before and after command execution. The elapsed time is calculated from the difference between the two timestamps.
+
+**Example:**
+
+```bash
+enseash % date
+Tue Dec  8 11:07:05 CET 2026
+enseash [exit:0|29ms] %
+```
