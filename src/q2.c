@@ -13,12 +13,12 @@
 #define CHILD_PROCESS 0
 #define NO_WAIT_OPTIONS 0
 
-/* q1 : Raw write on stdout: printf does not mix well with read/write */
+/* Raw write on stdout: printf does not mix well with read/write */
 void write_string(char* str) {
     write(STDOUT_FILENO, str, strlen(str));
 }
 
-/* q2 : Read a command from stdin into the provided buffer */
+/* Read a command from stdin into the provided buffer */
 void read_command(char* buffer) {
     ssize_t bytes_read = read(STDIN_FILENO, buffer, MAX_COMMAND_LENGTH);
     if (bytes_read == ERROR) {
@@ -32,7 +32,7 @@ void read_command(char* buffer) {
     }
 }
 
-/* q2 : Execute a command using fork and exec */
+/* Execute a command using fork and exec */
 void execute_command(char* command) {
     pid_t pid = fork();
 

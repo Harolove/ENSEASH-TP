@@ -21,12 +21,12 @@
 #define READ_EOF 0
 #define SUCCESS 0
 
-/* q1 : Raw write on stdout: printf does not mix well with read/write */
+/* Raw write on stdout: printf does not mix well with read/write */
 void write_string(char* str) {
     write(STDOUT_FILENO, str, strlen(str));
 }
 
-/* q4 : Display the prompt with the exit status or signal number */
+/* Display the prompt with the exit status or signal number */
 void display_prompt(int status) {
     char prompt_buffer[MAX_COMMAND_LENGTH];
     if (WIFEXITED(status)) {
@@ -41,7 +41,7 @@ void display_prompt(int status) {
     write_string(prompt_buffer);
 }
 
-/* q3 :Read a command from stdin into the provided buffer */
+/* Read a command from stdin into the provided buffer */
 ssize_t read_command(char* buffer) {
     ssize_t bytes_read = read(STDIN_FILENO, buffer, MAX_COMMAND_LENGTH);
     if (bytes_read == ERROR) {
@@ -57,7 +57,7 @@ ssize_t read_command(char* buffer) {
     return bytes_read;
 }
 
-/* q2 : Execute a command using fork and exec */
+/* Execute a command using fork and exec */
 void execute_command(char* command, int* status) {
     pid_t pid = fork();
 
@@ -79,7 +79,7 @@ void execute_command(char* command, int* status) {
     }
 }
 
-/* q3 : Check if the command is the exit command */
+/* Check if the command is the exit command */
 bool is_exit_command(char* command) {
     return strcmp(command, EXIT_COMMAND) == SUCCESS;
 }
