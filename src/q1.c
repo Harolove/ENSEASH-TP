@@ -6,13 +6,21 @@
 #define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT "enseash %"
 
-/* Raw write on stdout: printf does not mix well with read/write */
-
+/*
+ * Display a string directly on standard output using write().
+ * Input: str - string to display.
+ * Output: none (writes directly to standard output).
+ */
 void write_string(char* str)
 {
     write(STDOUT_FILENO, str, strlen(str));
 }
 
+/*
+ * Display the welcome message and the shell prompt.
+ * Input: none.
+ * Output: EXIT_SUCCESS when the program finishes.
+ */
 int main()
 {
     write_string(WELCOME_MESSAGE);
