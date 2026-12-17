@@ -6,9 +6,10 @@
 #include <sys/wait.h>
 #include <time.h>
 
+// Shell text and limits shared by the input and prompt-handling code.
 #define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT "enseash % "
-/* "%%" prints a literal '%' with snprintf */
+// "%%" prints a literal '%' with snprintf
 #define EXIT_PROMPT_FORMAT "enseash [exit:%d|%d ms] %% "
 #define SIGNAL_PROMPT_FORMAT "enseash [sign:%d|%d ms] %% "
 #define EXIT_COMMAND "exit"
@@ -18,6 +19,7 @@
 #define MAX_ARGUMENTS 64
 #define ARGUMENT_DELIMITERS " "
 
+// Sentinel values and API options used throughout the shell.
 #define ERROR -1
 #define CHILD_PROCESS 0
 #define NO_WAIT_OPTIONS 0
@@ -27,15 +29,15 @@
 #define MS_PER_SEC 1000
 #define NS_PER_MS 1000000
 
-/* Raw write on stdout: printf does not mix well with read/write */
+// Use write directly so prompt output is not affected by stdio buffering.
 void write_string(char* str) {
     write(STDOUT_FILENO, str, strlen(str));
 }
 
-/* Display the prompt with the exit status or signal number and the elapsed time in milliseconds */
+// Display the prompt with the exit status or signal number and the elapsed time in milliseconds
 void display_prompt(int status, int elapsed_time_ms) {
     char prompt_buffer[MAX_COMMAND_LENGTH];
-    if (WIFEXITED(status)) {
+    if (WIFEXITED(status)) { //exit status case
         snprintf(
             prompt_buffer,
             sizeof(prompt_buffer),
@@ -44,7 +46,7 @@ void display_prompt(int status, int elapsed_time_ms) {
             elapsed_time_ms
         );
     }
-    else if (WIFSIGNALED(status)) {
+    else if (WIFSIGNALED(status)) { //signal case
         snprintf(
             prompt_buffer,
             sizeof(prompt_buffer),
@@ -53,13 +55,13 @@ void display_prompt(int status, int elapsed_time_ms) {
             elapsed_time_ms
         );
     }
-    else {
+    else { //default case
         snprintf(prompt_buffer, sizeof(prompt_buffer), "%s", PROMPT);
     }
     write_string(prompt_buffer);
 }
 
-/* Read a command from stdin into the provided buffer */
+// Read one line from stdin and convert it to a NUL-terminated string.
 ssize_t read_command(char* buffer) {
     ssize_t bytes_read = read(STDIN_FILENO, buffer, MAX_COMMAND_LENGTH);
     if (bytes_read == ERROR) {
@@ -75,7 +77,7 @@ ssize_t read_command(char* buffer) {
     return bytes_read;
 }
 
-/* Split the command line into a NULL-terminated argument array */
+// Split the command line into a NULL-terminated argument array
 int parse_arguments(char* buffer, char* arguments[]) {
     int argument_count = 0;
     // Use strtok to split the buffer into arguments based on delimiters
@@ -90,7 +92,10 @@ int parse_arguments(char* buffer, char* arguments[]) {
     return argument_count;
 }
 
-/* Execute a command with its arguments using fork and exec */
+/*
+ * Run the command in a child process and wait in the parent.
+ * The elapsed time is measured with the monotonic clock and returned in ms.
+ */
 void execute_command(char* arguments[], int* status, int* elapsed_time_ms) {
     struct timespec start, stop;
     clock_gettime(CLOCK_MONOTONIC, &start);
@@ -118,7 +123,7 @@ void execute_command(char* arguments[], int* status, int* elapsed_time_ms) {
     }
 }
 
-/* Check if the command is the exit command */
+// Check if the command is the exit command
 bool is_exit_command(char* command) {
     return strncmp(command, EXIT_COMMAND, sizeof(EXIT_COMMAND)) == SUCCESS;
 }
