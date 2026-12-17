@@ -206,7 +206,12 @@ void apply_file_redirections(char* input_file, char* output_file) {
     }
 }
 
-/* Report a missing command clearly while preserving other exec errors. */
+/*
+ * Report a missing command clearly while preserving other execution errors.
+ * Input: command - name of the command that could not be executed.
+ * Output: none (writes the error message to standard error).
+ */
+
 void report_exec_error(char* command) {
     if (errno == ENOENT) {
         fprintf(stderr, "enseash: %s: command not found, please check the spelling and try again.\n", command);
