@@ -7,6 +7,7 @@
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <time.h>
+#include <errno.h>
 
 #define WELCOME_MESSAGE "Bienvenue dans le Shell ENSEA.\nPour quitter, tapez 'exit'.\n"
 #define PROMPT "enseash % "
@@ -205,6 +206,16 @@ void apply_file_redirections(char* input_file, char* output_file) {
     }
 }
 
+/* Report a missing command clearly while preserving other exec errors. */
+void report_exec_error(char* command) {
+    if (errno == ENOENT) {
+        fprintf(stderr, "enseash: %s: command not found, please check the spelling and try again.\n", command);
+    }
+    else {
+        perror(command);
+    }
+}
+
 /*
  * Execute one command or connect two commands through a pipe.
  * Input: left_arguments - arguments of the first command.
@@ -257,7 +268,7 @@ void execute_command(char* left_arguments[], char* right_arguments[],
 
         apply_file_redirections(left_input_file, left_output_file);
         execvp(left_arguments[0], left_arguments);
-        perror("execvp");
+        report_exec_error(left_arguments[0]);
         exit(EXIT_FAILURE);
     }
 
@@ -282,7 +293,7 @@ void execute_command(char* left_arguments[], char* right_arguments[],
 
             apply_file_redirections(right_input_file, right_output_file);
             execvp(right_arguments[0], right_arguments);
-            perror("execvp");
+            report_exec_error(right_arguments[0]);
             exit(EXIT_FAILURE);
         }
 
