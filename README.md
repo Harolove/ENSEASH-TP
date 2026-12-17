@@ -176,6 +176,47 @@ Hello world
 enseash [exit:0|20ms] %
 ```
 
+### Question 7 — Management of input and output redirections (`stdin` and `stdout`)
+
+[`q7.c`](src/q7.c)
+
+Adds support for input (`<`) and output (`>`) redirections.
+
+**Redirection parsing (`parse_redirections`):**
+- Detects `<` and `>` operators in the argument array.
+- Retrieves the filenames associated with each operator.
+- Removes redirection operators and filenames from the argument array before command execution.
+- Checks that each redirection has a filename.
+
+**File redirection (`redirect`):**
+- Uses `open()` to open the specified file.
+- Uses `dup2()` to redirect the standard file descriptors:
+  - `STDIN_FILENO` (0): redirects standard input.
+  - `STDOUT_FILENO` (1): redirects standard output.
+- Closes the original file descriptor after duplication.
+
+**Command execution (`execute_command`):**
+- Applies redirections in the child process only.
+- Uses `O_RDONLY` for input redirection (`<`).
+- Uses `O_WRONLY | O_CREAT | O_TRUNC` for output redirection (`>`).
+- Executes the command using `execvp()`.
+
+**Example:**
+
+```bash
+enseash % ls > filelist.txt
+enseash [exit:0|1ms] % wc -l < filelist.txt
+8
+enseash [exit:0|4ms] %
+```
+
+In this example:
+- `ls > filelist.txt` writes the output of `ls` into `filelist.txt` instead of displaying it in the terminal.
+- `wc -l < filelist.txt` reads the contents of the file and counts the number of lines.
+- The result is `44`.
+
+**Important:** Redirections are performed in the child process, so the shell's own standard input and output remain unchanged.
+
 
 ## Contributors
 
